@@ -25,6 +25,8 @@ public class EnemyController : MonoBehaviour
     private HomeController home;
     //导航代理
     private NavMeshAgent agent;
+    //攻击范围
+    public float atkRange = 2f;
     void Start()
     {
         //获取组件
@@ -55,6 +57,45 @@ public class EnemyController : MonoBehaviour
         if(hp <= 0)
         {
             die();
+        }
+    }
+
+    void Update()
+    {
+        switch(state)
+        {
+            case EnemyState.Move:
+                //调用移动方法
+                Move();
+                break;
+            case EnemyState.Attack:
+                //调用攻击方法
+                Attack();
+                break;
+        }
+    }
+    void Move()
+    {
+        Vector3 disPlayer = player.transform.position - transform.position;
+        Vector3 disHome = home.transform.position - transform.position;
+        //如果玩家或者大本营在攻击范围内
+        if(disPlayer.magnitude < atkRange || disHome.magnitude < atkRange)
+        {
+            //切换状态为攻击
+            state = EnemyState.Attack;
+            return;
+        }
+        //开启寻路功能
+        agent.isStopped = false;
+        //设置寻路目标
+        //目前条件为优先找最近的
+        if(disPlayer.magnitude < disHome.magnitude)
+        {
+            agent.SetDestination(player.transform.position);
+        }
+        else
+        {
+            agent.SetDestination(home.transform.position);
         }
     }
 }
