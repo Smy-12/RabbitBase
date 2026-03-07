@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PlayerController : MonoBehaviour
+public class PlayerController : AttackTarget
 {
     public static PlayerController instance;
     //升级效果预制件
@@ -12,15 +12,13 @@ public class PlayerController : MonoBehaviour
     public int level = 1;
     //人物经验
     public int exp = 0;
-    //人物血量
-    public int hp = 100;
     //计时器
     private float timer = 0;
 
     //人物血量最大值
     public int maxHp
     {
-        get{return level * 20 + 100;}
+        get{return level * 20 + hp;}
     }
 
     //攻击力
@@ -30,7 +28,7 @@ public class PlayerController : MonoBehaviour
     }
     
     //人物受到攻击
-    public void takeDamage(int damage)
+    public override void takeDamage(int damage)
     {
         //让伤害进行一个随机的数值波动
         int num = Random.Range(-5, 5) + damage;
@@ -39,7 +37,7 @@ public class PlayerController : MonoBehaviour
         //更新血量条
         UIManager.instance.setPlayerHp((float)hp / maxHp);
         //显示一个漂浮文本
-        UIManager.instance.showFloatingText(transform.position + Vector3.up * 2, "-" + num);
+        UIManager.instance.showFloatingText(transform.position + Vector3.up * 0.5f, "-" + num);
     }
 
     //增加经验
@@ -64,7 +62,7 @@ public class PlayerController : MonoBehaviour
         }
     }
     //恢复生命
-    public void heal(int value)
+    public override void heal(int value)
     {
         hp += value;
         if(hp > maxHp)
@@ -77,7 +75,7 @@ public class PlayerController : MonoBehaviour
     void Awake()
     {
         instance = this;
-        hp = 10;
+        hp = 100;
     }
     void Update()
     {

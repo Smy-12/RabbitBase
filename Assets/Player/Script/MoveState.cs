@@ -18,6 +18,7 @@ public class MoveState : StateBase
             state.target = targetTransform.GetComponent<EnemyController>();
             //切换到攻击状态
             ChangeState<AttackState>();
+            
             return;
         }
         //播放移动动画
@@ -27,7 +28,7 @@ public class MoveState : StateBase
         //开始导航
         agent.isStopped = false;
     }
-  //离开状态
+    //离开状态
     private void OnDisable()
     {
         //0.5s后关闭移动特效
@@ -84,34 +85,34 @@ public class MoveState : StateBase
                 //设置导航位置
                 agent.SetDestination(targetTransform.position);
             }
-            //如果移动中再次单机鼠标右键，说明要修改移动状态
-            if(Input.GetMouseButtonDown(1))
+        }
+        //如果移动中再次单机鼠标右键，说明要修改移动状态
+        if(Input.GetMouseButtonDown(1))
+        {
+            //获取从屏幕鼠标位置到游戏场景的射线
+            Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+            //射线碰撞信息
+            RaycastHit hit;
+            //判断该射线的碰撞结果，并将信息保存在hit中
+            bool res = Physics.Raycast(ray, out hit);
+            //如果射线碰撞到了地面
+            if(res)
             {
-                //获取从屏幕鼠标位置到游戏场景的射线
-                Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-                //射线碰撞信息
-                RaycastHit hit;
-                //判断该射线的碰撞结果，并将信息保存在hit中
-                bool res = Physics.Raycast(ray, out hit);
-                //如果射线碰撞到了地面
-                if(res)
+                //如果点击地面
+                if(hit.collider.tag == "Ground")
                 {
-                    //如果点击地面
-                    if(hit.collider.tag == "Ground")
-                    {
-                        //设置移动状态的目标位置
-                        targetPoint = hit.point;
-                        //清空移动目标
-                        targetTransform = null;
-                    }
-                    //如果点击敌人
-                    if(hit.collider.tag == "Enemy")
-                    {
-                        //设置移动状态的目标位置
-                        targetTransform = hit.transform;
-                        //清空移动目标
-                        targetPoint = Vector3.zero;
-                    }
+                    //设置移动状态的目标位置
+                    targetPoint = hit.point;
+                    //清空移动目标
+                    targetTransform = null;
+                }
+                //如果点击敌人
+                if(hit.collider.tag == "Enemy")
+                {
+                    //设置移动状态的目标位置
+                    targetTransform = hit.transform;
+                    //清空移动目标
+                    targetPoint = Vector3.zero;
                 }
             }
         }

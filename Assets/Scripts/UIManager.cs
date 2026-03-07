@@ -13,6 +13,8 @@ public class UIManager : MonoBehaviour
     private Slider PlayerHpSlider;
     //漂浮文本预制件
     public GameObject FloatingTextPre;
+    //漂浮UI预制件
+    public GameObject FloatingUIPre;
     //字典保存漂浮文本与漂浮时间
     private Dictionary<RectTransform, float> dic;
     //列表保存漂浮文本
@@ -45,7 +47,25 @@ public class UIManager : MonoBehaviour
         //将漂浮文本加入管理列表
         list.Add(trans);
     }
-
+    //显示一个漂浮UI
+    public void showFloatingUI(Vector3 pos, Sprite sprite, string content, float duration = 1.0f)
+    {
+        //将3D坐标转换成屏幕坐标
+        Vector2 point = Camera.main.WorldToScreenPoint(pos);
+        //实例化一个漂浮文本物体
+        GameObject obj = Instantiate(FloatingUIPre, transform);
+        //设置子物体精灵和文本
+        obj.transform.GetChild(0).GetComponent<Image>().sprite = sprite;
+        obj.GetComponentInChildren<Text>().text = content;
+        
+        //设置位置
+        RectTransform trans = obj.GetComponent<RectTransform>();
+        trans.position = point;
+        //将漂浮文本加入字典，并设置存活时间
+        dic.Add(trans, duration);
+        //将漂浮文本加入管理列表
+        list.Add(trans);
+    }
     public void setHomeHp(int hp)
     {
         //设置文本

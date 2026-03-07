@@ -7,10 +7,8 @@ enum EnemyState
     Move,   //移动
     Attack, //攻击
 }
-public class EnemyController : MonoBehaviour
+public class EnemyController : AttackTarget
 {
-    //敌人血量
-    public int hp = 100;
     //敌人攻击力
     public int atk = 10;
     //敌人奖励经验
@@ -26,7 +24,13 @@ public class EnemyController : MonoBehaviour
     //导航代理
     private NavMeshAgent agent;
     //攻击范围
-    public float atkRange = 2f;
+    public float atkRange;
+    //当前目标
+    private AttackTarget target = null;
+    void Awake()
+    {
+        hp = 100;
+    }
     void Start()
     {
         //获取组件
@@ -45,7 +49,7 @@ public class EnemyController : MonoBehaviour
         Destroy(gameObject);
     }
     //敌人受到攻击
-    public void takeDamage(int damage)
+    public override void takeDamage(int damage)
     {
          //让伤害进行一个随机的数值波动
         int num = Random.Range(-5, 5) + damage;
@@ -76,26 +80,52 @@ public class EnemyController : MonoBehaviour
     }
     void Move()
     {
+        //计算距离
         Vector3 disPlayer = player.transform.position - transform.position;
         Vector3 disHome = home.transform.position - transform.position;
-        //如果玩家或者大本营在攻击范围内
-        if(disPlayer.magnitude < atkRange || disHome.magnitude < atkRange)
+        //设置目标为距离较近的一个
+        target = disPlayer.magnitude < disHome.magnitude ? player : home;
+        atkRange = target == player ? 3 : 5;
+        //如果距离小于攻击范围
+        if(target != null && Vector3.Distance(transform.position, target.transform.position) < atkRange)
         {
             //切换状态为攻击
             state = EnemyState.Attack;
             return;
-        }
-        //开启寻路功能
-        agent.isStopped = false;
-        //设置寻路目标
-        //目前条件为优先找最近的
-        if(disPlayer.magnitude < disHome.magnitude)
+        }  
+        //否则继续移动 
+        agent.isStopped = false; 
+        //设置导航目的地为目标位置
+        agent.SetDestination(target.transform.position);
+        //设置动画参数
+        animator.SetBool("IsRun", true);
+        animator.SetBool("IsAttack", false);
+    }
+
+    void Attack()
+    {
+        //计算距离
+        Vector3 disPlayer = player.transform.position - transform.position;
+        Vector3 disHome = home.transform.position - transform.position;
+        target = disPlayer.magnitude < disHome.magnitude ? player : home; 
+        if(target != null && Vector3.Distance(transform.position, target.transform.position) < atkRange)
         {
-            agent.SetDestination(player.transform.position);
+            //停止移动
+            agent.isStopped = true;
+            //旋转朝向目标
+            transform.rotation = Quaternion.LookRotation(target.transform.position - transform.position, Vector3.up);
+            //设置动画参数
+            animator.SetBool("IsRun", false);
+            animator.SetBool("IsAttack", true);
         }
         else
         {
-            agent.SetDestination(home.transform.position);
+            //切换状态为移动
+            state = EnemyState.Move;
         }
+    }
+    public void attackFunc()
+    {
+        target.takeDamage(atk);
     }
 }

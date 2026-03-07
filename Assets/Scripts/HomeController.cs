@@ -2,11 +2,13 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class HomeController : MonoBehaviour
+public class HomeController : AttackTarget
 {
-    //血量
-    public int hp = 10;
-
+    public static HomeController instance;
+    void Awake()
+    {
+        instance = this;
+    }
     private void Start()
     {
         //设置基地血量ui
@@ -14,7 +16,7 @@ public class HomeController : MonoBehaviour
     }
 
     //基地受伤
-    public void HomeDamage(int damage)
+    public override void takeDamage(int damage)
     {
         //基地血量减少
         hp -= damage;
@@ -24,6 +26,13 @@ public class HomeController : MonoBehaviour
             //游戏结束
             Debug.Log("Game Over!");
         }
+        //设置基地血量ui
+        UIManager.instance.setHomeHp(hp);
+    }
+    public override void heal(int value)
+    {
+        //基地血量增加
+        hp += value;
         //设置基地血量ui
         UIManager.instance.setHomeHp(hp);
     }

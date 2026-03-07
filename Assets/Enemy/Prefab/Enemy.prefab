@@ -266,6 +266,7 @@ GameObject:
   - component: {fileID: 4798093218861577571}
   - component: {fileID: 1582906978498240471}
   - component: {fileID: 6141783510843807545}
+  - component: {fileID: 5229148628546960162}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Untagged
@@ -371,10 +372,10 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 1.5
-  m_Speed: 3.5
-  m_Acceleration: 8
+  m_Speed: 5
+  m_Acceleration: 800
   avoidancePriority: 50
-  m_AngularSpeed: 120
+  m_AngularSpeed: 1200
   m_StoppingDistance: 0
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
@@ -383,6 +384,22 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!114 &5229148628546960162
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3155058319838657794}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 564da977eed0398458dc23dca707b883, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hp: 100
+  atk: 10
+  rewardExp: 20
+  atkRange: 2
 --- !u!1 &3312486801664689943
 GameObject:
   m_ObjectHideFlags: 0
