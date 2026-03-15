@@ -1,16 +1,15 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class UIManager : MonoBehaviour
 {
+    //基地血量文本
+    public Text HomeHpText;
+    //玩家血量条
+    public Slider PlayerHpSlider;
     //单例
     public static UIManager instance;
-    //基地血量文本
-    private Text HomeHpText;
-    //玩家血量条
-    private Slider PlayerHpSlider;
     //漂浮文本预制件
     public GameObject FloatingTextPre;
     //字典保存漂浮文本与漂浮时间
@@ -21,16 +20,12 @@ public class UIManager : MonoBehaviour
     void Awake()
     {
         instance = this;
-        //获取文本控件
-        HomeHpText = GetComponentInChildren<Text>();
-        //获取血量条控件    
-        PlayerHpSlider = GetComponentInChildren<Slider>();
         //初始化字典和列表
         dic = new Dictionary<RectTransform, float>();
         list = new List<RectTransform>();
     }
     //显示一个漂浮文本，参数设置为3D坐标和文本内容
-    public void showFloatingText(Vector3 pos, string content, float duration = 1.0f)
+    public void showFloatingText(Vector3 pos, string content, float duration = 0.5f)
     {
         //将3D坐标转换成屏幕坐标
         Vector2 point = Camera.main.WorldToScreenPoint(pos);

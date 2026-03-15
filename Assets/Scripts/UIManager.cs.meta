@@ -3,7 +3,13 @@ guid: 4aee0ec018096034aa231e2b57ea27c5
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2
-  defaultReferences: []
+  defaultReferences:
+  - HomeHpText: {fileID: 870704675560396934, guid: 2116e9f426230f64eb4ee52ba23ebd2c,
+      type: 3}
+  - PlayerHpSlider: {fileID: 3195697843056559082, guid: e3a2bec4b3783a843811fe715c1c530d,
+      type: 3}
+  - FloatingTextPre: {fileID: 8199432476854706524, guid: ff6684d07646cec448e8a2069bc8a537,
+      type: 3}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 

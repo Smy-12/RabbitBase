@@ -9,17 +9,16 @@ TagManager:
   - Enemy
   - FxTemporaire
   - Home
-  - Hex
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Player
   - Water
   - UI
   - Ground
   - Obstacle
-  - 
+  - Enemy
   - 
   - 
   - 
