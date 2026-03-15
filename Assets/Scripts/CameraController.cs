@@ -5,7 +5,7 @@ public class CameraController : MonoBehaviour
     //摄像头跟随目标
     public Transform target;
     //摄像头与目标的偏移量
-    private Vector3 offset = new Vector3(0, 7, -4);
+    private Vector3 offset = new Vector3(0, 11, -6);
     void Start()
     {
         //如果目标为空

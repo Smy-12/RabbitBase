@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+//生产类建筑基类
 public class BuildBaseC : BuildBase
 {
     //生产资源类型
@@ -29,7 +30,7 @@ public class BuildBaseC : BuildBase
                 Food.instance.addGoods(speed, transform.position);
                 break;
             case GoodsType.labor:
-                Labor.instance.addGoods(speed, transform.position);
+                Labor.instance.addGoods(speed, transform.position); 
                 break;
         }
     }

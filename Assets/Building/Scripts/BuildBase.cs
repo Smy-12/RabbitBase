@@ -1,20 +1,22 @@
 using UnityEngine;
 
-public class BuildBase : MonoBehaviour
+public class BuildBase : AttackTarget
 {
-    //当前血量
-    protected int hp;
-    //最大血量
-    protected int maxHp;
-
-    //受到伤害
-    public void TakeDamage(int damage)
+    public override void takeDamage(int damage)
     {
         hp -= damage;
         if (hp <= 0)
         {
             //触发死亡事件
            DestroyBuild();
+        }
+    }
+    public override void heal(int value)
+    {
+        hp += value;
+        if (hp > maxHp)
+        {
+            hp = maxHp;
         }
     }
     //销毁建筑

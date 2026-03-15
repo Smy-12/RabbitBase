@@ -33,6 +33,12 @@ public class HomeController : AttackTarget
     {
         //基地血量增加
         hp += value;
+        //如果基地血量大于最大血量
+        if(hp > maxHp)
+        {
+            //基地血量等于最大血量
+            hp = maxHp;
+        }
         //设置基地血量ui
         UIManager.instance.setHomeHp(hp);
     }

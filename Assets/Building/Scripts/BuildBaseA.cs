@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+//攻击类建筑基类
 public class BuildBaseA : BuildBase
 {
     //攻击相关参数

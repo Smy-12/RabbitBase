@@ -11,16 +11,15 @@ public enum GoodsType
 public  class GoodsBase : MonoBehaviour
 {
     //物资数量
-    protected int counts = 0;
+    protected  int counts = 0;
     //物资类型
-    protected GoodsType type;
+    protected  GoodsType type;
     //接收源图像
-    public Sprite floatingUISprite;
+    public  Sprite floatingUISprite;
     //添加物资
     public void addGoods(int count, Vector3 pos)
     {
         counts += count;
-        UIManager.instance.showFloatingUI(pos, floatingUISprite, "+" + count);
         GoodCountUI.instance.setText(type, counts);
     }
     //使用物资
