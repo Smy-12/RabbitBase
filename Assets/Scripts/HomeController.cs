@@ -1,0 +1,30 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class HomeController : MonoBehaviour
+{
+    //血量
+    public int hp = 10;
+
+    private void Start()
+    {
+        //设置基地血量ui
+        UIManager.instance.setHomeHp(hp);
+    }
+
+    //基地受伤
+    public void HomeDamage(int damage)
+    {
+        //基地血量减少
+        hp -= damage;
+        //如果基地血量小于等于0
+        if(hp <= 0)
+        {
+            //游戏结束
+            Debug.Log("Game Over!");
+        }
+        //设置基地血量ui
+        UIManager.instance.setHomeHp(hp);
+    }
+}
