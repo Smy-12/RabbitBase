@@ -23,7 +23,7 @@ public class Enemy2Controller : EnemyBase
     public void die()
     {
         //添加经验
-        PlayerController.instance.addExp(rewardExp);
+        PlayerControll.instance.addExp(rewardExp);
         //销毁敌人
         Destroy(gameObject);
     }

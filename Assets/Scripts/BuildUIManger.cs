@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class BuildUIManger : MonoBehaviour
@@ -11,7 +9,8 @@ public class BuildUIManger : MonoBehaviour
     public GameObject buildPanel;
     //是否正在建造
     private bool isBuilding = false;
-   
+    //建筑脚本
+    public BuildManager buildManager;
     public void changeBuildPanel()
     {
         if(isBuilding) return;
@@ -22,7 +21,7 @@ public class BuildUIManger : MonoBehaviour
     public void enterBuilding()
     {
         buildPanel.SetActive(false);
-        Debug.Log("开始建筑");
+        buildManager.enabled = true;
         isBuilding = true;
     }
     //建造完成
@@ -30,19 +29,20 @@ public class BuildUIManger : MonoBehaviour
     {
         isBuilding = false;
         isBuildPanelShow = false;
-        Debug.Log("建筑完成");
+        buildManager.enabled = false;
     }
     //返回建造
     public void returnBuild()
     {
         isBuilding = false;
         buildPanel.SetActive(true);
-        Debug.Log("返回建造");
+        buildManager.enabled = false;
     }
 
     void Awake()
     {
         instance = this;
+        buildManager = GetComponent<BuildManager>();
     }
     void Update()
     {
@@ -52,12 +52,6 @@ public class BuildUIManger : MonoBehaviour
             if(Input.GetMouseButtonDown(1))
             {
                 returnBuild();
-            }
-            //如果点击左键则在对应位置建造
-            if(Input.GetMouseButtonDown(0))
-            {
-                //建造
-                buildComplete();
             }
         }
     }
