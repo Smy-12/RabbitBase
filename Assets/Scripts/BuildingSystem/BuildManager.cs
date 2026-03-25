@@ -1,135 +1,41 @@
 using UnityEngine;
-
+using System.Collections.Generic;
+using BuildSystem;
 public class BuildManager : MonoBehaviour
 {
     public static BuildManager Instance;
-
-    public bool buildMode = false;
-
-    public GameObject housePrefab;
-    public GameObject farmPrefab;
-    public GameObject towerPrefab;
-
-    public BuildUI buildUI;
-
     private Hex currentHex;
-    //��ǽģʽ
-    public GameObject wallPrefab;
+    public bool wallMode = false;   
+   
+    //字典存储建筑预制体
+    private Dictionary<BuildingType, GameObject> buildingPrefabs;
+    //当前建造的建筑类型
+    public BuildingType curType;
 
-    private Hex wallStartHex;
-    private bool wallMode = false;
     void Awake()
     {
+        //使用具体文件夹内的prefab初始化字典
+        buildingPrefabs = new Dictionary<BuildingType, GameObject>();
+        buildingPrefabs.Add(BuildingType.FoodC, Resources.Load<GameObject>("Building/Prefab/FoodC"));
+        buildingPrefabs.Add(BuildingType.LaborC, Resources.Load<GameObject>("Building/Prefab/LaborC"));
+        buildingPrefabs.Add(BuildingType.FireWoodC, Resources.Load<GameObject>("Building/Prefab/FireWoodC"));
+        buildingPrefabs.Add(BuildingType.CannonA, Resources.Load<GameObject>("Building/Prefab/Cannon/CannonA"));
+        buildingPrefabs.Add(BuildingType.Wall, Resources.Load<GameObject>("Building/Prefab/Wall"));
+        buildingPrefabs.Add(BuildingType.StoneC, Resources.Load<GameObject>("Building/Prefab/StoneC"));
+        buildingPrefabs.Add(BuildingType.WoodC, Resources.Load<GameObject>("Building/Prefab/WoodC"));  
+        // 初始化实例
         Instance = this;
     }
 
-    void Update()
-    {
-        if (!buildMode) return;
+    //检测鼠标位置 - 显示虚化建筑
+    // 当前建造的建筑prefab = buildingPrefabs[curType];
+    //selectHex
 
-        if (Input.GetMouseButtonDown(0))
-        {
-            SelectHex();
-        }
-    }
-    public void EnterWallMode()
-    {
-        wallMode = true;
-        wallStartHex = null;
-    }
-    void SelectHex()
-    {
-        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-        RaycastHit hit;
+    //处理建造
+ 
+    //检测当前位置是否可建造
 
-        if (Physics.Raycast(ray, out hit))
-        {
-            Hex hex = hit.collider.GetComponentInParent<Hex>();
+    //建造完成
 
-            if (hex == null) return;
-            if (wallMode)
-            {
-                HandleWallBuild(hex);
-                return;
-            }
-
-            if (!hex.CanBuild())
-                return;
-
-            //ȡ���ɸ���
-            if (currentHex != null)
-                currentHex.ResetColor();
-
-            currentHex = hex;
-
-            hex.Highlight();
-
-            buildUI.Show(hex.transform.position);
-        }
-    }
-
-    public void Build(int type)
-    {
-        if (currentHex == null) return;
-
-        GameObject prefab = null;
-
-        if (type == 0) prefab = housePrefab;
-        if (type == 1) prefab = farmPrefab;
-        if (type == 2) prefab = towerPrefab;
-
-        GameObject obj = Instantiate(
-            prefab,
-            currentHex.transform.position + Vector3.up * 0.5f,
-            Quaternion.identity
-        );
-
-        currentHex.SetBuilding();
-        currentHex.ResetColor();
-
-        buildUI.Hide();
-        currentHex = null;
-    }
-    //��ǽ�����㷨
-    void HandleWallBuild(Hex hex)
-    {
-        // ��һ�ε��
-        if (wallStartHex == null)
-        {
-            wallStartHex = hex;
-            hex.Highlight();
-            return;
-        }
-
-        // �ڶ��ε��
-        if (!wallStartHex.IsNeighbor(hex))
-        {
-            Debug.Log("�����ھӣ����ܽ�ǽ");
-            return;
-        }
-
-        BuildWall(wallStartHex, hex);
-
-        wallStartHex.ResetColor();
-        wallStartHex = null;
-    }
-    void BuildWall(Hex a, Hex b)
-    {
-        Vector3 posA = a.transform.position;
-        Vector3 posB = b.transform.position;
-
-        Vector3 center = (posA + posB) / 2;
-
-        Vector3 dir = posB - posA;
-
-        Quaternion rot = Quaternion.LookRotation(dir);
-
-        GameObject wall = Instantiate(
-            wallPrefab,
-            center + Vector3.up * 0.5f,
-            rot
-        );
-
-        wall.GetComponent<Wall>().Init(a, b);
-    }
+    //不可建造
 }

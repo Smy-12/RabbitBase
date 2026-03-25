@@ -581,6 +581,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player2
       objectReference: {fileID: 0}
+    - target: {fileID: 8691695264886772376, guid: 8d3856100c6504449adc5a7fca317de5,
+        type: 3}
+      propertyPath: rotationSpeed
+      value: 720
+      objectReference: {fileID: 0}
     - target: {fileID: 8855052669661678444, guid: 8d3856100c6504449adc5a7fca317de5,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -2836,6 +2841,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   buildPanel: {fileID: 4799175467534343905}
+  buildManager: {fileID: 0}
 --- !u!1 &4799175467534343905
 GameObject:
   m_ObjectHideFlags: 0
